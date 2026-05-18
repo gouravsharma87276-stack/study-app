@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus App</title>
+
+<style>
+body {
+  margin:0;
+  font-family: sans-serif;
+  background: #0f172a;
+  color:white;
+}
+
+.container {
+  padding:20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  border-radius:20px;
+  padding:20px;
+  margin-top:20px;
+}
+
+.timer {
+  font-size:50px;
+  text-align:center;
+}
+
+button {
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:20px;
+  background: linear-gradient(45deg,#3b82f6,#8b5cf6);
+  color:white;
+  font-size:18px;
+  margin-top:10px;
+}
+
+.lock {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:black;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🔥 Focus Mode</h2>
+
+<div class="card">
+  <div class="timer" id="time">25:00</div>
+  <button onclick="start()">Start Focus</button>
+</div>
+
+<div class="card">
+  <h3>📊 Progress</h3>
+  <p>Sessions: <span id="session">0</span></p>
+</div>
+
+<div class="card">
+  <h3>🚫 Distraction Control</h3>
+  <button onclick="lock()">Activate</button>
+</div>
+
+</div>
+
+<div class="lock" id="lock">
+  <h1>🚫 Focus Mode ON</h1>
+  <p>App band mat karo</p>
+</div>
+
+<script>
+let time = 1500;
+let timer;
+
+function start(){
+  document.getElementById("lock").style.display="flex";
+
+  timer = setInterval(()=>{
+    time--;
+    let m = Math.floor(time/60);
+    let s = time%60;
+
+    document.getElementById("time").innerText =
+      m + ":" + (s<10?"0":"") + s;
+
+    if(time<=0){
+      clearInterval(timer);
+      document.getElementById("lock").style.display="none";
+
+      let count = document.getElementById("session");
+      count.innerText = parseInt(count.innerText)+1;
+
+      alert("Session Complete 🔥");
+    }
+  },1000);
+}
+
+function lock(){
+  document.getElementById("lock").style.display="flex";
+}
+</script>
+
+</body>
+</html>
